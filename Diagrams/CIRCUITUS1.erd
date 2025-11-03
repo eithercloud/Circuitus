@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<diagram version="1" name="CIRCUITUS1.erd">
+	<entities>
+		<data-source id="mariaDB-199a1184023-3f52f1c8ac17f8fa">
+			<entity id="1" name="administrador" fq-name="circuitus.administrador" order="0" x="442" y="791">
+				<path name="circuitus"/>
+			</entity>
+			<entity id="2" name="alquiler" fq-name="circuitus.alquiler" order="1" x="244" y="693">
+				<path name="circuitus"/>
+			</entity>
+			<entity id="3" name="chats" fq-name="circuitus.chats" order="2" x="718" y="364">
+				<path name="circuitus"/>
+			</entity>
+			<entity id="4" name="componente" fq-name="circuitus.componente" order="3" x="35" y="531">
+				<path name="circuitus"/>
+			</entity>
+			<entity id="5" name="contacto" fq-name="circuitus.contacto" order="4" x="597" y="731">
+				<path name="circuitus"/>
+			</entity>
+			<entity id="6" name="favoritos" fq-name="circuitus.favoritos" order="5" x="243" y="882">
+				<path name="circuitus"/>
+			</entity>
+			<entity id="7" name="mensaje" fq-name="circuitus.mensaje" order="6" x="721" y="495">
+				<path name="circuitus"/>
+			</entity>
+			<entity id="8" name="notificaciones" fq-name="circuitus.notificaciones" order="7" x="722" y="660">
+				<path name="circuitus"/>
+			</entity>
+			<entity id="9" name="pagos" fq-name="circuitus.pagos" order="8" x="243" y="306">
+				<path name="circuitus"/>
+			</entity>
+			<entity id="10" name="reseña" fq-name="circuitus.reseña" order="9" x="246" y="515">
+				<path name="circuitus"/>
+			</entity>
+			<entity id="11" name="sesiones" fq-name="circuitus.sesiones" order="10" x="545" y="313">
+				<path name="circuitus"/>
+			</entity>
+			<entity id="12" name="usuario" fq-name="circuitus.usuario" order="11" x="438" y="526">
+				<path name="circuitus"/>
+			</entity>
+		</data-source>
+	</entities>
+	<relations>
+		<relation name="alquiler_ibfk_1" fq-name="circuitus.alquiler.alquiler_ibfk_1" type="fk" pk-ref="4" fk-ref="2"/>
+		<relation name="favoritos_ibfk_2" fq-name="circuitus.favoritos.favoritos_ibfk_2" type="fk" pk-ref="4" fk-ref="6"/>
+		<relation name="pagos_ibfk_1" fq-name="circuitus.pagos.pagos_ibfk_1" type="fk" pk-ref="4" fk-ref="9"/>
+		<relation name="reseña_ibfk_2" fq-name="circuitus.reseña.reseña_ibfk_2" type="fk" pk-ref="4" fk-ref="10"/>
+		<relation name="alquiler_ibfk_2" fq-name="circuitus.alquiler.alquiler_ibfk_2" type="fk" pk-ref="12" fk-ref="2"/>
+		<relation name="chats_ibfk_1" fq-name="circuitus.chats.chats_ibfk_1" type="fk" pk-ref="12" fk-ref="3"/>
+		<relation name="chats_ibfk_2" fq-name="circuitus.chats.chats_ibfk_2" type="fk" pk-ref="12" fk-ref="3"/>
+		<relation name="componente_ibfk_1" fq-name="circuitus.componente.componente_ibfk_1" type="fk" pk-ref="12" fk-ref="4"/>
+		<relation name="contacto_ibfk_1" fq-name="circuitus.contacto.contacto_ibfk_1" type="fk" pk-ref="12" fk-ref="5"/>
+		<relation name="favoritos_ibfk_1" fq-name="circuitus.favoritos.favoritos_ibfk_1" type="fk" pk-ref="12" fk-ref="6"/>
+		<relation name="mensaje_ibfk_1" fq-name="circuitus.mensaje.mensaje_ibfk_1" type="fk" pk-ref="12" fk-ref="7"/>
+		<relation name="mensaje_ibfk_2" fq-name="circuitus.mensaje.mensaje_ibfk_2" type="fk" pk-ref="12" fk-ref="7"/>
+		<relation name="notificaciones_ibfk_1" fq-name="circuitus.notificaciones.notificaciones_ibfk_1" type="fk" pk-ref="12" fk-ref="8"/>
+		<relation name="pagos_ibfk_2" fq-name="circuitus.pagos.pagos_ibfk_2" type="fk" pk-ref="12" fk-ref="9"/>
+		<relation name="reseña_ibfk_1" fq-name="circuitus.reseña.reseña_ibfk_1" type="fk" pk-ref="12" fk-ref="10"/>
+		<relation name="sesiones_ibfk_1" fq-name="circuitus.sesiones.sesiones_ibfk_1" type="fk" pk-ref="12" fk-ref="11"/>
+	</relations>
+</diagram>

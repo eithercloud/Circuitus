@@ -1,0 +1,894 @@
+* {
+            
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+   
+  padding-top: 100px;
+
+}
+
+
+.container {
+background-color: white;
+padding: 20px;
+border-radius: 8px;
+box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+width: 90%;
+max-width: 800px;
+margin: 0 auto;
+}
+
+
+.container_1 {
+    width: 100%;  
+    padding: 0;
+    margin: 0;
+    }
+
+
+
+.txt_1{
+    font-size: 25px;
+    padding: 0% 40% 0% 0%;  
+    
+    }
+  
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%; 
+            position: fixed;  
+            top: 0;
+            left: 0;
+            z-index: 999;
+        }
+        
+      
+        .header-title {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-title i {
+            margin-right: 10px; 
+            font-size: 40px; 
+            margin-bottom: 30px;
+        }
+        
+      
+        .header-left p, .header-right {
+            margin: 0;
+            padding: 0;
+        }
+        
+        .main-menu ul {
+            list-style-type: none;
+            display: flex;
+            gap: 30px;
+        }
+        
+        .main-menu ul li {
+            position: relative;
+        }
+        
+        .main-menu ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            font-size: 16px;
+            display: inline-block;
+            transition: color 0.3s ease, border-radius 0.3s ease;  
+        }
+        
+        .main-menu ul li a:hover {
+            color: rgb(59, 131, 224);  
+            border-radius: 5px;  
+        }
+        
+        /* Estilos para el dropdown */
+        .dropdown .dropbtn {
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #1833ca;
+            min-width: 160px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        
+        .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+   
+        /* Clase para mostrar el dropdown */
+        .show {
+            display: block; 
+            opacity: 1; 
+        }
+        .dropdown-content a:hover {
+            background-color: #ddd;
+        }
+        
+        /* Mostrar el dropdown al pasar el cursor */
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        
+        .dropdown:hover .dropbtn {
+            color: rgb(59, 131, 224);
+        }
+        
+        /* Botón de Toggle (visible solo en pantallas pequeñas) */
+        .toggle-btn {
+            display: none;
+            background-color: #333;
+            border: none;
+            color: #fff;
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+       
+        .error {
+            color: red;
+            font-size: 12px;
+        }
+        
+        /* Estilos para el modal con fondo grisáceo */
+        .modalImg {
+            display: none;  
+            position: fixed;  
+            z-index: 9999; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%;  
+            background-color: rgba(0, 0, 0, 0.7); 
+            justify-content: center;  
+            align-items: center;  
+            overflow: hidden;
+        }
+        
+        /* El contenido de la imagen */
+        .modalImg .modal-content {
+            max-width: 90%; 
+            max-height: 80%;  
+            margin: auto;
+            display: block;
+            border-radius: 10px;  
+        }
+        
+        /* El botón de cerrar */
+        .modalImg .close-btn {
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        
+        /* El título del modal */
+        #modalCaption {
+            text-align: center;
+            color: white;
+            padding: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+        
+
+/* Modal Perfil*/
+#modalPerfil, #modalEditarPerfil, #modalVerChat {
+    display: none; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); 
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    overflow: auto; 
+}
+/* Estilo del Modal */
+.modal_message {
+    display: none;  
+    position: fixed; 
+    z-index: 9999;  
+    left: 0;
+    top: 0;
+    width: 100%;  
+    height: 100%;  
+    background-color: rgba(0, 0, 0, 0.7); 
+    justify-content: center;  
+    align-items: center;  
+    display: flex;  
+    overflow: hidden;
+}
+
+
+.modal-content {
+    background-color: white;
+    width: 80%;
+    max-width: 70%;
+    padding: 20px;
+    border-radius: 10px;
+    position: relative;
+    overflow-y: auto; 
+    max-height: 100vh;
+}
+
+.modal-header {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.modal-body {
+    margin-bottom: 20px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* Estilos del ícono de perfil */
+.profile-icon {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.profile-icon i {
+    margin-top: 4px;
+    font-size: 30px;
+    margin-right: 10px;
+    transition: transform 0.3s ease;
+}
+
+.profile-icon span {
+    margin-top: 4px;
+    transition: opacity 0.3s ease;
+}
+
+
+/* Efecto cuando el mouse pasa por encima del icono */
+.profile-icon:hover {
+    transform: scale(1.1);  
+}
+
+.profile-icon:hover i {
+    transform: rotate(360deg); 
+}
+
+.profile-icon:hover span {
+    opacity: 0.8;
+}
+
+.profile-info-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2.5%; 
+}
+
+.profile-info-item {
+    flex: 1;
+}
+
+.profile-info-item strong {
+    font-size: 22px;
+    display: block; 
+    margin-bottom: 2px;
+}
+
+.profile-info-item p {
+    font-size: 28px;
+    margin-top: 0; 
+    margin-bottom: 0;
+    margin: 0; 
+    color: rgb(46, 45, 45); 
+}
+
+.btn-container {
+    display: flex;
+    justify-content: center;  
+    align-items: center;      
+    width: 100%;              
+    margin-top: 20px;        
+}
+
+.btn_modal_perfil {
+    padding: 1.5% 3% 1.5% 3%;
+    margin-bottom: 0%;
+    background-color: rgb(97, 155, 4);  
+    border-radius: 15px;  
+    color: white;
+    text-align: center;
+    transition: all 0.3s ease; 
+    border: 2px solid transparent; 
+    font-size: 18px; 
+    cursor: pointer; 
+}
+
+/* Efecto hover del botón */
+.btn_modal_perfil:hover {
+    margin-bottom: 0%;
+    background-color: rgb(15, 172, 10); 
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
+    border: none; 
+}
+
+/* Estilo del texto dentro del botón */
+.btn_modal_perfil p {
+    color: rgb(255, 255, 255);
+    font-size: 20px;
+    margin: 0; 
+    transition: all 0.3s ease; 
+}
+
+/* Efecto hover sobre el texto */
+.btn_modal_perfil:hover p {
+    color: white;
+}
+ /* Botón de editar (con ícono) */
+.btn-edit-msg {
+    background: none;   
+    border: none;        
+    padding: 0;         
+    cursor: pointer;     
+    margin-right: 5px;   
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* Estilo para el ícono de lápiz */
+.btn-edit-msg i {
+    font-size: 20px;   
+    color: #333;       
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* Efecto hover en el ícono de editar */
+.btn-edit-msg:hover i {
+    background-color: #f4f8f0; 
+    color: rgb(33, 164, 240);   
+}
+
+/* Botón para abrir el modal */
+.btn-msg {
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+/* Efecto hover en el botón */
+.btn-msg:hover {
+    background-color: #218838;
+    transform: scale(1.1);  /* Aumenta el tamaño del botón */
+}
+
+/* Botón para abrir el modal */
+.open-modal-btn-msg {
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+/* Efecto hover en el botón */
+.open-modal-btn-msg:hover {
+    background-color: #218838;
+    transform: scale(1.1);  /* Aumenta el tamaño del botón */
+}
+
+/* Estilo de los inputs en el modal de editar */
+input[type="text"], input[type="email"] {
+    width: 100%;
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-top: 5px;
+    font-size: 20px;
+    color: #333;
+    transition: border 0.3s ease;
+}
+
+/* Efecto cuando el input está en foco */
+input[type="text"]:focus, input[type="email"]:focus {
+    border: 1px solid #28a745;  
+}
+
+/* Botón de enviar */
+.btn-send-msg {
+    padding: 10px 15px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-send-msg:hover {
+    background-color: #0056b3;
+    transform: scale(1.1);  
+}
+
+.button-edit-msg {
+    padding: 10px 15px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.button-edit-msg:hover {
+    background-color: #0056b3;
+    transform: scale(1.1);  
+}
+
+/* Estilos para las opciones de perfil */
+.profile-options {
+    display: none; 
+    position: absolute;
+    background-color: rgb(29, 29, 29);
+    min-width: 160px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+    border-radius: 5px;
+    margin-top: 90px;
+    text-align: center;
+}
+
+.profile-options a {
+    color: rgb(255, 255, 255);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+.profile-options a:hover {
+    background-color: rgb(29, 29, 29);
+}
+
+/* Mostrar las opciones al pasar el ratón sobre el icono */
+.profile-icon:hover .profile-options {
+    display: block;
+}
+.profile-icon.active .profile-options {
+    display: block;
+}
+
+.container_chats {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+
+.chat-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.chat-item {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 10px; 
+}
+
+.chat-link {
+    flex-grow: 1; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+    white-space: nowrap; 
+    display: block;
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.3s ease;
+}
+
+.chat-link:hover {
+    background-color: #0155af;
+    transform: scale(1.05); 
+}
+.whatsapp-btn,.VerUsuarioChat  {
+    display: inline-block;
+    padding: 15px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.whatsapp-btn:hover {
+    background-color: #128C7E;
+    transform: scale(1.1);
+}
+.whatsapp-btn {
+    background-color: #25D366;
+    color: white;
+
+}
+
+.VerUsuarioChat {
+    background-color: #f08138;
+    color: white;
+}
+
+.VerUsuarioChat:hover {
+    background-color: #8c3512;
+    transform: scale(1.1);
+}
+.no-chats {
+    text-align: center;
+    color: #777;
+    font-size: 18px;
+    margin-top: 20px;
+}
+
+
+/* Estilo para la sección de notificaciones */
+.notificaciones-container {
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Título de las notificaciones */
+.notificaciones-container h1 {
+    font-size: 2em;
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Lista de notificaciones */
+.notificaciones-container ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Elemento individual de notificación */
+.notificaciones-container li {
+    background-color: #fff;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease;
+}
+
+/* Resaltar la notificación al pasar el mouse */
+.notificaciones-container li:hover {
+    background-color: #f0f0f0;
+}
+
+/* Estilo para el mensaje de la notificación */
+.notificaciones-container li p {
+    margin: 5px 0;
+    font-size: 1.1em;
+    color: #444;
+}
+
+/* Estilo para la fecha de la notificación */
+.notificaciones-container li small {
+    font-size: 0.9em;
+    color: #888;
+}
+
+.notificaciones-btn{
+ 
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    padding-left: 40px;
+    padding-right: 40px;
+    font-size: 18px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+.notificaciones-btn:hover{
+    background-color: #0056b3;
+    transform: scale(1.05); 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+}
+
+.notificaciones-container button {
+    margin: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.notificaciones-container form {
+    display: inline-block;
+}
+
+.notificaciones-btn {
+    margin: 0 10px;
+}
+
+/* Para centrar los botones en la misma línea */
+.notificaciones-btn-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px; 
+}
+
+
+
+
+
+/* Encabezado de la página de chat */
+.chat-header {
+    background-color: #007bff;
+    color: white;
+    padding: 15px 30px;
+    text-align: center;
+    font-size: 24px;
+}
+
+/* Contenedor principal del chat */
+.chat-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+/* Estilo para los mensajes */
+.messages {
+    max-height: 400px;
+    overflow-y: scroll;
+    margin-bottom: 20px;
+}
+
+.message {
+    background-color: #f9f9f9;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.message p {
+    margin: 0;  
+    padding: 0;
+    word-wrap: break-word;  
+    max-width: 100%;        
+    white-space: pre-wrap;   
+    word-break: break-all;   
+}
+
+.message strong {
+    color: #007bff;
+}
+
+.message-options {
+    margin-top: 10px;
+}
+.message-header {
+    display: flex; 
+    align-items: center; 
+    margin-bottom: 5px; 
+}
+
+
+/* Estilo del formulario para enviar un nuevo mensaje */
+.message-form textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    margin-bottom: 10px;
+}
+
+.message-form .send-button {
+    width: 100%;
+    background-color: #285ba7;
+}
+
+.message-form .send-button:hover {
+    background-color: #218838;
+}
+
+.message-options {
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.message-options select {
+    padding: 5px;
+    margin-right: 10px;
+    font-size: 14px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+
+
+@media (max-width: 480px) {
+    .container_chats {
+        padding: 10px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    .chat-link {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .no-chats {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 768px) {
+    
+    .container_chats {
+        padding: 15px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .chat-link {
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    .no-chats {
+        font-size: 16px;
+    }
+    .container_busqueda {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-form input[type="text"], 
+    .price-form input[type="number"] {
+        width: 100%; 
+    }
+}
+/* Estilos para pantallas pequeñas (responsivas) */
+@media (max-width: 900px) {
+    .modal-body .profile-info-row {
+        display: block; 
+    }
+
+    .profile-info-item {
+        width: 100%; 
+    }
+    .profile-info-item strong {
+        margin-top: 10px; 
+        display: block; 
+    }
+ 
+
+/* Menu oculto por defecto */
+.main-menu ul {
+display: none;
+flex-direction: column;
+width: 100%;
+margin-top: 10px;
+}
+
+/* Mostrar el menú cuando tenga la clase "active" */
+.main-menu ul.active {
+display: block;
+}
+
+/* Mostrar el botón de toggle en móviles */
+.toggle-btn {
+display: block;
+}
+
+/* Estilo de los enlaces cuando el menú está desplegado */
+.main-menu ul li {
+padding: 10px;
+text-align: center;
+width: 100%; 
+}
+
+/* Estilo del dropdown en móviles */
+.dropdown-content {
+position: static;
+background-color: #444;
+width: 100%;
+}
+
+}
+@media (max-width: 1024px){
+    .profile-info-item p {
+        font-size: 20px;
+     }
+    }
+    

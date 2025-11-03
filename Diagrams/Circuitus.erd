@@ -1,0 +1,664 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<diagram version="1" name="Circuitus">
+	<entities>
+		<data-source id="mariaDB-199a1184023-3f52f1c8ac17f8fa">
+			<entity id="1" name="admin" fq-name="autobus.admin">
+				<path name="autobus"/>
+			</entity>
+			<entity id="2" name="autobus" fq-name="autobus.autobus">
+				<path name="autobus"/>
+			</entity>
+			<entity id="3" name="autobus_horarios" fq-name="autobus.autobus_horarios">
+				<path name="autobus"/>
+			</entity>
+			<entity id="4" name="direccion" fq-name="autobus.direccion">
+				<path name="autobus"/>
+			</entity>
+			<entity id="5" name="dudas" fq-name="autobus.dudas">
+				<path name="autobus"/>
+			</entity>
+			<entity id="6" name="informacion_clientes" fq-name="autobus.informacion_clientes">
+				<path name="autobus"/>
+			</entity>
+			<entity id="7" name="pago" fq-name="autobus.pago">
+				<path name="autobus"/>
+			</entity>
+			<entity id="8" name="promociones" fq-name="autobus.promociones">
+				<path name="autobus"/>
+			</entity>
+			<entity id="9" name="reservas" fq-name="autobus.reservas">
+				<path name="autobus"/>
+			</entity>
+			<entity id="10" name="administrador" fq-name="circuitus.administrador">
+				<path name="circuitus"/>
+			</entity>
+			<entity id="11" name="alquiler" fq-name="circuitus.alquiler">
+				<path name="circuitus"/>
+			</entity>
+			<entity id="12" name="chats" fq-name="circuitus.chats">
+				<path name="circuitus"/>
+			</entity>
+			<entity id="13" name="componente" fq-name="circuitus.componente">
+				<path name="circuitus"/>
+			</entity>
+			<entity id="14" name="contacto" fq-name="circuitus.contacto">
+				<path name="circuitus"/>
+			</entity>
+			<entity id="15" name="favoritos" fq-name="circuitus.favoritos">
+				<path name="circuitus"/>
+			</entity>
+			<entity id="16" name="mensaje" fq-name="circuitus.mensaje">
+				<path name="circuitus"/>
+			</entity>
+			<entity id="17" name="notificaciones" fq-name="circuitus.notificaciones">
+				<path name="circuitus"/>
+			</entity>
+			<entity id="18" name="pagos" fq-name="circuitus.pagos">
+				<path name="circuitus"/>
+			</entity>
+			<entity id="19" name="reseña" fq-name="circuitus.reseña">
+				<path name="circuitus"/>
+			</entity>
+			<entity id="20" name="sesiones" fq-name="circuitus.sesiones">
+				<path name="circuitus"/>
+			</entity>
+			<entity id="21" name="usuario" fq-name="circuitus.usuario">
+				<path name="circuitus"/>
+			</entity>
+			<entity id="22" name="admin" fq-name="gestion_team.admin">
+				<path name="gestion_team"/>
+			</entity>
+			<entity id="23" name="proyecto_usuarios" fq-name="gestion_team.proyecto_usuarios">
+				<path name="gestion_team"/>
+			</entity>
+			<entity id="24" name="proyectos" fq-name="gestion_team.proyectos">
+				<path name="gestion_team"/>
+			</entity>
+			<entity id="25" name="usuarios" fq-name="gestion_team.usuarios">
+				<path name="gestion_team"/>
+			</entity>
+			<entity id="26" name="ALL_PLUGINS" fq-name="information_schema.ALL_PLUGINS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="27" name="APPLICABLE_ROLES" fq-name="information_schema.APPLICABLE_ROLES">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="28" name="CHARACTER_SETS" fq-name="information_schema.CHARACTER_SETS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="29" name="CHECK_CONSTRAINTS" fq-name="information_schema.CHECK_CONSTRAINTS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="30" name="COLLATIONS" fq-name="information_schema.COLLATIONS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="31" name="COLLATION_CHARACTER_SET_APPLICABILITY" fq-name="information_schema.COLLATION_CHARACTER_SET_APPLICABILITY">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="32" name="COLUMNS" fq-name="information_schema.`COLUMNS`">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="33" name="COLUMN_PRIVILEGES" fq-name="information_schema.COLUMN_PRIVILEGES">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="34" name="ENABLED_ROLES" fq-name="information_schema.ENABLED_ROLES">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="35" name="ENGINES" fq-name="information_schema.ENGINES">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="36" name="EVENTS" fq-name="information_schema.EVENTS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="37" name="FILES" fq-name="information_schema.FILES">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="38" name="GLOBAL_STATUS" fq-name="information_schema.GLOBAL_STATUS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="39" name="GLOBAL_VARIABLES" fq-name="information_schema.GLOBAL_VARIABLES">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="40" name="KEYWORDS" fq-name="information_schema.KEYWORDS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="41" name="KEY_CACHES" fq-name="information_schema.KEY_CACHES">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="42" name="KEY_COLUMN_USAGE" fq-name="information_schema.KEY_COLUMN_USAGE">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="43" name="OPTIMIZER_TRACE" fq-name="information_schema.OPTIMIZER_TRACE">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="44" name="PARAMETERS" fq-name="information_schema.PARAMETERS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="45" name="PARTITIONS" fq-name="information_schema.PARTITIONS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="46" name="PLUGINS" fq-name="information_schema.PLUGINS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="47" name="PROCESSLIST" fq-name="information_schema.PROCESSLIST">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="48" name="PROFILING" fq-name="information_schema.PROFILING">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="49" name="REFERENTIAL_CONSTRAINTS" fq-name="information_schema.REFERENTIAL_CONSTRAINTS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="50" name="ROUTINES" fq-name="information_schema.ROUTINES">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="51" name="SCHEMATA" fq-name="information_schema.SCHEMATA">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="52" name="SCHEMA_PRIVILEGES" fq-name="information_schema.SCHEMA_PRIVILEGES">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="53" name="SESSION_STATUS" fq-name="information_schema.SESSION_STATUS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="54" name="SESSION_VARIABLES" fq-name="information_schema.SESSION_VARIABLES">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="55" name="STATISTICS" fq-name="information_schema.STATISTICS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="56" name="SQL_FUNCTIONS" fq-name="information_schema.SQL_FUNCTIONS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="57" name="SYSTEM_VARIABLES" fq-name="information_schema.SYSTEM_VARIABLES">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="58" name="TABLES" fq-name="information_schema.TABLES">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="59" name="TABLESPACES" fq-name="information_schema.TABLESPACES">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="60" name="TABLE_CONSTRAINTS" fq-name="information_schema.TABLE_CONSTRAINTS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="61" name="TABLE_PRIVILEGES" fq-name="information_schema.TABLE_PRIVILEGES">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="62" name="TRIGGERS" fq-name="information_schema.TRIGGERS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="63" name="USER_PRIVILEGES" fq-name="information_schema.USER_PRIVILEGES">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="64" name="VIEWS" fq-name="information_schema.VIEWS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="65" name="GEOMETRY_COLUMNS" fq-name="information_schema.GEOMETRY_COLUMNS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="66" name="SPATIAL_REF_SYS" fq-name="information_schema.SPATIAL_REF_SYS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="67" name="CLIENT_STATISTICS" fq-name="information_schema.CLIENT_STATISTICS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="68" name="INDEX_STATISTICS" fq-name="information_schema.INDEX_STATISTICS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="69" name="INNODB_SYS_DATAFILES" fq-name="information_schema.INNODB_SYS_DATAFILES">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="70" name="USER_STATISTICS" fq-name="information_schema.USER_STATISTICS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="71" name="INNODB_SYS_TABLESTATS" fq-name="information_schema.INNODB_SYS_TABLESTATS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="72" name="INNODB_LOCKS" fq-name="information_schema.INNODB_LOCKS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="73" name="INNODB_MUTEXES" fq-name="information_schema.INNODB_MUTEXES">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="74" name="INNODB_CMPMEM" fq-name="information_schema.INNODB_CMPMEM">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="75" name="INNODB_CMP_PER_INDEX" fq-name="information_schema.INNODB_CMP_PER_INDEX">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="76" name="INNODB_CMP" fq-name="information_schema.INNODB_CMP">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="77" name="INNODB_FT_DELETED" fq-name="information_schema.INNODB_FT_DELETED">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="78" name="INNODB_CMP_RESET" fq-name="information_schema.INNODB_CMP_RESET">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="79" name="INNODB_LOCK_WAITS" fq-name="information_schema.INNODB_LOCK_WAITS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="80" name="TABLE_STATISTICS" fq-name="information_schema.TABLE_STATISTICS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="81" name="INNODB_TABLESPACES_ENCRYPTION" fq-name="information_schema.INNODB_TABLESPACES_ENCRYPTION">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="82" name="INNODB_BUFFER_PAGE_LRU" fq-name="information_schema.INNODB_BUFFER_PAGE_LRU">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="83" name="INNODB_SYS_FIELDS" fq-name="information_schema.INNODB_SYS_FIELDS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="84" name="INNODB_CMPMEM_RESET" fq-name="information_schema.INNODB_CMPMEM_RESET">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="85" name="INNODB_SYS_COLUMNS" fq-name="information_schema.INNODB_SYS_COLUMNS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="86" name="INNODB_FT_INDEX_TABLE" fq-name="information_schema.INNODB_FT_INDEX_TABLE">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="87" name="INNODB_CMP_PER_INDEX_RESET" fq-name="information_schema.INNODB_CMP_PER_INDEX_RESET">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="88" name="user_variables" fq-name="information_schema.user_variables">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="89" name="INNODB_FT_INDEX_CACHE" fq-name="information_schema.INNODB_FT_INDEX_CACHE">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="90" name="INNODB_SYS_FOREIGN_COLS" fq-name="information_schema.INNODB_SYS_FOREIGN_COLS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="91" name="INNODB_FT_BEING_DELETED" fq-name="information_schema.INNODB_FT_BEING_DELETED">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="92" name="INNODB_BUFFER_POOL_STATS" fq-name="information_schema.INNODB_BUFFER_POOL_STATS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="93" name="INNODB_TRX" fq-name="information_schema.INNODB_TRX">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="94" name="INNODB_SYS_FOREIGN" fq-name="information_schema.INNODB_SYS_FOREIGN">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="95" name="INNODB_SYS_TABLES" fq-name="information_schema.INNODB_SYS_TABLES">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="96" name="INNODB_FT_DEFAULT_STOPWORD" fq-name="information_schema.INNODB_FT_DEFAULT_STOPWORD">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="97" name="INNODB_FT_CONFIG" fq-name="information_schema.INNODB_FT_CONFIG">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="98" name="INNODB_BUFFER_PAGE" fq-name="information_schema.INNODB_BUFFER_PAGE">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="99" name="INNODB_SYS_TABLESPACES" fq-name="information_schema.INNODB_SYS_TABLESPACES">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="100" name="INNODB_METRICS" fq-name="information_schema.INNODB_METRICS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="101" name="INNODB_SYS_INDEXES" fq-name="information_schema.INNODB_SYS_INDEXES">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="102" name="INNODB_SYS_VIRTUAL" fq-name="information_schema.INNODB_SYS_VIRTUAL">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="103" name="INNODB_TABLESPACES_SCRUBBING" fq-name="information_schema.INNODB_TABLESPACES_SCRUBBING">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="104" name="INNODB_SYS_SEMAPHORE_WAITS" fq-name="information_schema.INNODB_SYS_SEMAPHORE_WAITS">
+				<path name="information_schema"/>
+			</entity>
+			<entity id="105" name="usuarios" fq-name="loginsystem.usuarios">
+				<path name="loginsystem"/>
+			</entity>
+			<entity id="106" name="column_stats" fq-name="mysql.column_stats">
+				<path name="mysql"/>
+			</entity>
+			<entity id="107" name="columns_priv" fq-name="mysql.columns_priv">
+				<path name="mysql"/>
+			</entity>
+			<entity id="108" name="db" fq-name="mysql.db">
+				<path name="mysql"/>
+			</entity>
+			<entity id="109" name="event" fq-name="mysql.event">
+				<path name="mysql"/>
+			</entity>
+			<entity id="110" name="func" fq-name="mysql.func">
+				<path name="mysql"/>
+			</entity>
+			<entity id="111" name="general_log" fq-name="mysql.general_log">
+				<path name="mysql"/>
+			</entity>
+			<entity id="112" name="global_priv" fq-name="mysql.global_priv">
+				<path name="mysql"/>
+			</entity>
+			<entity id="113" name="gtid_slave_pos" fq-name="mysql.gtid_slave_pos">
+				<path name="mysql"/>
+			</entity>
+			<entity id="114" name="help_category" fq-name="mysql.help_category">
+				<path name="mysql"/>
+			</entity>
+			<entity id="115" name="help_keyword" fq-name="mysql.help_keyword">
+				<path name="mysql"/>
+			</entity>
+			<entity id="116" name="help_relation" fq-name="mysql.help_relation">
+				<path name="mysql"/>
+			</entity>
+			<entity id="117" name="help_topic" fq-name="mysql.help_topic">
+				<path name="mysql"/>
+			</entity>
+			<entity id="118" name="index_stats" fq-name="mysql.index_stats">
+				<path name="mysql"/>
+			</entity>
+			<entity id="119" name="innodb_index_stats" fq-name="mysql.innodb_index_stats">
+				<path name="mysql"/>
+			</entity>
+			<entity id="120" name="innodb_table_stats" fq-name="mysql.innodb_table_stats">
+				<path name="mysql"/>
+			</entity>
+			<entity id="121" name="plugin" fq-name="mysql.plugin">
+				<path name="mysql"/>
+			</entity>
+			<entity id="122" name="proc" fq-name="mysql.proc">
+				<path name="mysql"/>
+			</entity>
+			<entity id="123" name="procs_priv" fq-name="mysql.procs_priv">
+				<path name="mysql"/>
+			</entity>
+			<entity id="124" name="proxies_priv" fq-name="mysql.proxies_priv">
+				<path name="mysql"/>
+			</entity>
+			<entity id="125" name="roles_mapping" fq-name="mysql.roles_mapping">
+				<path name="mysql"/>
+			</entity>
+			<entity id="126" name="servers" fq-name="mysql.servers">
+				<path name="mysql"/>
+			</entity>
+			<entity id="127" name="slow_log" fq-name="mysql.slow_log">
+				<path name="mysql"/>
+			</entity>
+			<entity id="128" name="table_stats" fq-name="mysql.table_stats">
+				<path name="mysql"/>
+			</entity>
+			<entity id="129" name="tables_priv" fq-name="mysql.tables_priv">
+				<path name="mysql"/>
+			</entity>
+			<entity id="130" name="time_zone" fq-name="mysql.time_zone">
+				<path name="mysql"/>
+			</entity>
+			<entity id="131" name="time_zone_leap_second" fq-name="mysql.time_zone_leap_second">
+				<path name="mysql"/>
+			</entity>
+			<entity id="132" name="time_zone_name" fq-name="mysql.time_zone_name">
+				<path name="mysql"/>
+			</entity>
+			<entity id="133" name="time_zone_transition" fq-name="mysql.time_zone_transition">
+				<path name="mysql"/>
+			</entity>
+			<entity id="134" name="time_zone_transition_type" fq-name="mysql.time_zone_transition_type">
+				<path name="mysql"/>
+			</entity>
+			<entity id="135" name="transaction_registry" fq-name="mysql.transaction_registry">
+				<path name="mysql"/>
+			</entity>
+			<entity id="136" name="user" fq-name="mysql.`user`">
+				<path name="mysql"/>
+			</entity>
+			<entity id="137" name="accounts" fq-name="performance_schema.accounts">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="138" name="cond_instances" fq-name="performance_schema.cond_instances">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="139" name="events_stages_current" fq-name="performance_schema.events_stages_current">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="140" name="events_stages_history" fq-name="performance_schema.events_stages_history">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="141" name="events_stages_history_long" fq-name="performance_schema.events_stages_history_long">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="142" name="events_stages_summary_by_account_by_event_name" fq-name="performance_schema.events_stages_summary_by_account_by_event_name">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="143" name="events_stages_summary_by_host_by_event_name" fq-name="performance_schema.events_stages_summary_by_host_by_event_name">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="144" name="events_stages_summary_by_thread_by_event_name" fq-name="performance_schema.events_stages_summary_by_thread_by_event_name">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="145" name="events_stages_summary_by_user_by_event_name" fq-name="performance_schema.events_stages_summary_by_user_by_event_name">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="146" name="events_stages_summary_global_by_event_name" fq-name="performance_schema.events_stages_summary_global_by_event_name">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="147" name="events_statements_current" fq-name="performance_schema.events_statements_current">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="148" name="events_statements_history" fq-name="performance_schema.events_statements_history">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="149" name="events_statements_history_long" fq-name="performance_schema.events_statements_history_long">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="150" name="events_statements_summary_by_account_by_event_name" fq-name="performance_schema.events_statements_summary_by_account_by_event_name">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="151" name="events_statements_summary_by_digest" fq-name="performance_schema.events_statements_summary_by_digest">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="152" name="events_statements_summary_by_host_by_event_name" fq-name="performance_schema.events_statements_summary_by_host_by_event_name">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="153" name="events_statements_summary_by_thread_by_event_name" fq-name="performance_schema.events_statements_summary_by_thread_by_event_name">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="154" name="events_statements_summary_by_user_by_event_name" fq-name="performance_schema.events_statements_summary_by_user_by_event_name">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="155" name="events_statements_summary_global_by_event_name" fq-name="performance_schema.events_statements_summary_global_by_event_name">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="156" name="events_waits_current" fq-name="performance_schema.events_waits_current">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="157" name="events_waits_history" fq-name="performance_schema.events_waits_history">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="158" name="events_waits_history_long" fq-name="performance_schema.events_waits_history_long">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="159" name="events_waits_summary_by_account_by_event_name" fq-name="performance_schema.events_waits_summary_by_account_by_event_name">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="160" name="events_waits_summary_by_host_by_event_name" fq-name="performance_schema.events_waits_summary_by_host_by_event_name">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="161" name="events_waits_summary_by_instance" fq-name="performance_schema.events_waits_summary_by_instance">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="162" name="events_waits_summary_by_thread_by_event_name" fq-name="performance_schema.events_waits_summary_by_thread_by_event_name">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="163" name="events_waits_summary_by_user_by_event_name" fq-name="performance_schema.events_waits_summary_by_user_by_event_name">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="164" name="events_waits_summary_global_by_event_name" fq-name="performance_schema.events_waits_summary_global_by_event_name">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="165" name="file_instances" fq-name="performance_schema.file_instances">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="166" name="file_summary_by_event_name" fq-name="performance_schema.file_summary_by_event_name">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="167" name="file_summary_by_instance" fq-name="performance_schema.file_summary_by_instance">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="168" name="host_cache" fq-name="performance_schema.host_cache">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="169" name="hosts" fq-name="performance_schema.hosts">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="170" name="mutex_instances" fq-name="performance_schema.mutex_instances">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="171" name="objects_summary_global_by_type" fq-name="performance_schema.objects_summary_global_by_type">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="172" name="performance_timers" fq-name="performance_schema.performance_timers">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="173" name="rwlock_instances" fq-name="performance_schema.rwlock_instances">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="174" name="session_account_connect_attrs" fq-name="performance_schema.session_account_connect_attrs">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="175" name="session_connect_attrs" fq-name="performance_schema.session_connect_attrs">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="176" name="setup_actors" fq-name="performance_schema.setup_actors">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="177" name="setup_consumers" fq-name="performance_schema.setup_consumers">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="178" name="setup_instruments" fq-name="performance_schema.setup_instruments">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="179" name="setup_objects" fq-name="performance_schema.setup_objects">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="180" name="setup_timers" fq-name="performance_schema.setup_timers">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="181" name="socket_instances" fq-name="performance_schema.socket_instances">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="182" name="socket_summary_by_event_name" fq-name="performance_schema.socket_summary_by_event_name">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="183" name="socket_summary_by_instance" fq-name="performance_schema.socket_summary_by_instance">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="184" name="table_io_waits_summary_by_index_usage" fq-name="performance_schema.table_io_waits_summary_by_index_usage">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="185" name="table_io_waits_summary_by_table" fq-name="performance_schema.table_io_waits_summary_by_table">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="186" name="table_lock_waits_summary_by_table" fq-name="performance_schema.table_lock_waits_summary_by_table">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="187" name="threads" fq-name="performance_schema.threads">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="188" name="users" fq-name="performance_schema.users">
+				<path name="performance_schema"/>
+			</entity>
+			<entity id="189" name="pma__bookmark" fq-name="phpmyadmin.pma__bookmark">
+				<path name="phpmyadmin"/>
+			</entity>
+			<entity id="190" name="pma__central_columns" fq-name="phpmyadmin.pma__central_columns">
+				<path name="phpmyadmin"/>
+			</entity>
+			<entity id="191" name="pma__column_info" fq-name="phpmyadmin.pma__column_info">
+				<path name="phpmyadmin"/>
+			</entity>
+			<entity id="192" name="pma__designer_settings" fq-name="phpmyadmin.pma__designer_settings">
+				<path name="phpmyadmin"/>
+			</entity>
+			<entity id="193" name="pma__export_templates" fq-name="phpmyadmin.pma__export_templates">
+				<path name="phpmyadmin"/>
+			</entity>
+			<entity id="194" name="pma__favorite" fq-name="phpmyadmin.pma__favorite">
+				<path name="phpmyadmin"/>
+			</entity>
+			<entity id="195" name="pma__history" fq-name="phpmyadmin.pma__history">
+				<path name="phpmyadmin"/>
+			</entity>
+			<entity id="196" name="pma__navigationhiding" fq-name="phpmyadmin.pma__navigationhiding">
+				<path name="phpmyadmin"/>
+			</entity>
+			<entity id="197" name="pma__pdf_pages" fq-name="phpmyadmin.pma__pdf_pages">
+				<path name="phpmyadmin"/>
+			</entity>
+			<entity id="198" name="pma__recent" fq-name="phpmyadmin.pma__recent">
+				<path name="phpmyadmin"/>
+			</entity>
+			<entity id="199" name="pma__relation" fq-name="phpmyadmin.pma__relation">
+				<path name="phpmyadmin"/>
+			</entity>
+			<entity id="200" name="pma__savedsearches" fq-name="phpmyadmin.pma__savedsearches">
+				<path name="phpmyadmin"/>
+			</entity>
+			<entity id="201" name="pma__table_coords" fq-name="phpmyadmin.pma__table_coords">
+				<path name="phpmyadmin"/>
+			</entity>
+			<entity id="202" name="pma__table_info" fq-name="phpmyadmin.pma__table_info">
+				<path name="phpmyadmin"/>
+			</entity>
+			<entity id="203" name="pma__table_uiprefs" fq-name="phpmyadmin.pma__table_uiprefs">
+				<path name="phpmyadmin"/>
+			</entity>
+			<entity id="204" name="pma__tracking" fq-name="phpmyadmin.pma__tracking">
+				<path name="phpmyadmin"/>
+			</entity>
+			<entity id="205" name="pma__userconfig" fq-name="phpmyadmin.pma__userconfig">
+				<path name="phpmyadmin"/>
+			</entity>
+			<entity id="206" name="pma__usergroups" fq-name="phpmyadmin.pma__usergroups">
+				<path name="phpmyadmin"/>
+			</entity>
+			<entity id="207" name="pma__users" fq-name="phpmyadmin.pma__users">
+				<path name="phpmyadmin"/>
+			</entity>
+			<entity id="208" name="puntuaciones" fq-name="puntuaciones.puntuaciones">
+				<path name="puntuaciones"/>
+			</entity>
+			<entity id="209" name="datos" fq-name="registro.datos">
+				<path name="registro"/>
+			</entity>
+			<entity id="210" name="intercambios_libros" fq-name="registro.intercambios_libros">
+				<path name="registro"/>
+			</entity>
+			<entity id="211" name="mensajes" fq-name="registro.mensajes">
+				<path name="registro"/>
+			</entity>
+		</data-source>
+	</entities>
+	<relations>
+		<relation name="direccion_ibfk_1" fq-name="autobus.direccion.direccion_ibfk_1" type="fk" pk-ref="6" fk-ref="4"/>
+		<relation name="pago_ibfk_1" fq-name="autobus.pago.pago_ibfk_1" type="fk" pk-ref="6" fk-ref="7"/>
+		<relation name="informacion_clientes_ibfk_1" fq-name="autobus.informacion_clientes.informacion_clientes_ibfk_1" type="fk" pk-ref="9" fk-ref="6"/>
+		<relation name="alquiler_ibfk_1" fq-name="circuitus.alquiler.alquiler_ibfk_1" type="fk" pk-ref="13" fk-ref="11"/>
+		<relation name="favoritos_ibfk_2" fq-name="circuitus.favoritos.favoritos_ibfk_2" type="fk" pk-ref="13" fk-ref="15"/>
+		<relation name="pagos_ibfk_1" fq-name="circuitus.pagos.pagos_ibfk_1" type="fk" pk-ref="13" fk-ref="18"/>
+		<relation name="reseña_ibfk_2" fq-name="circuitus.reseña.reseña_ibfk_2" type="fk" pk-ref="13" fk-ref="19"/>
+		<relation name="alquiler_ibfk_2" fq-name="circuitus.alquiler.alquiler_ibfk_2" type="fk" pk-ref="21" fk-ref="11"/>
+		<relation name="chats_ibfk_1" fq-name="circuitus.chats.chats_ibfk_1" type="fk" pk-ref="21" fk-ref="12"/>
+		<relation name="chats_ibfk_2" fq-name="circuitus.chats.chats_ibfk_2" type="fk" pk-ref="21" fk-ref="12"/>
+		<relation name="componente_ibfk_1" fq-name="circuitus.componente.componente_ibfk_1" type="fk" pk-ref="21" fk-ref="13"/>
+		<relation name="contacto_ibfk_1" fq-name="circuitus.contacto.contacto_ibfk_1" type="fk" pk-ref="21" fk-ref="14"/>
+		<relation name="favoritos_ibfk_1" fq-name="circuitus.favoritos.favoritos_ibfk_1" type="fk" pk-ref="21" fk-ref="15"/>
+		<relation name="mensaje_ibfk_1" fq-name="circuitus.mensaje.mensaje_ibfk_1" type="fk" pk-ref="21" fk-ref="16"/>
+		<relation name="mensaje_ibfk_2" fq-name="circuitus.mensaje.mensaje_ibfk_2" type="fk" pk-ref="21" fk-ref="16"/>
+		<relation name="notificaciones_ibfk_1" fq-name="circuitus.notificaciones.notificaciones_ibfk_1" type="fk" pk-ref="21" fk-ref="17"/>
+		<relation name="pagos_ibfk_2" fq-name="circuitus.pagos.pagos_ibfk_2" type="fk" pk-ref="21" fk-ref="18"/>
+		<relation name="reseña_ibfk_1" fq-name="circuitus.reseña.reseña_ibfk_1" type="fk" pk-ref="21" fk-ref="19"/>
+		<relation name="sesiones_ibfk_1" fq-name="circuitus.sesiones.sesiones_ibfk_1" type="fk" pk-ref="21" fk-ref="20"/>
+		<relation name="proyecto_usuarios_ibfk_1" fq-name="gestion_team.proyecto_usuarios.proyecto_usuarios_ibfk_1" type="fk" pk-ref="24" fk-ref="23"/>
+		<relation name="proyecto_usuarios_ibfk_2" fq-name="gestion_team.proyecto_usuarios.proyecto_usuarios_ibfk_2" type="fk" pk-ref="25" fk-ref="23"/>
+		<relation name="proyectos_ibfk_1" fq-name="gestion_team.proyectos.proyectos_ibfk_1" type="fk" pk-ref="25" fk-ref="24"/>
+	</relations>
+</diagram>

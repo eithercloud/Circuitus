@@ -1,0 +1,909 @@
+* {
+            
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+
+    font-family: Arial, sans-serif;
+    background-color:rgb(255, 255, 255);
+  padding-top: 100px;
+    overflow-x: hidden; 
+}
+
+
+.container {
+background-color: white;
+padding: 20px;
+border-radius: 8px;
+box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+width: 90%;
+max-width: 800px;
+margin: 0 auto;
+}
+
+
+.container_1 {
+    width: 100%;  
+    padding: 0;
+    margin: 0;
+    }
+
+
+.container {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 800px;
+    margin: 0 auto;
+    }
+    .container_4{
+    height: 50px;
+    padding: 1.5% 2% 1.5% 0%;  
+    display: flex;
+    justify-content: flex-end; 
+    align-items: center;
+    font-size: 24px;
+    background-color: rgb(229, 229, 236);
+    }
+
+.container_5_1 {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: stretch; 
+}
+
+.container_5_2 {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    height: 100%; 
+}
+
+.container_5_3 {
+    border: 3px solid rgb(32, 50, 211);;
+    background-color: rgb(255, 255, 255);
+    flex: 1; 
+    padding-left: 20px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; 
+    height: 100%; 
+    overflow-y: auto; 
+}
+.txt_1{
+    font-size: 25px;
+    padding: 0% 40% 0% 0%; 
+    
+    }
+   
+    .txt_publi_1 {
+        display: block; 
+        margin: 10px 0px 10px 0px;
+        font-size: 30px;
+        color: darkgray
+        }
+        
+.container_busqueda {
+    display: flex;
+    flex-direction: row; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 10px 20px;
+    gap: 20px;
+    flex-wrap: wrap; 
+}
+
+.search-section,
+.price-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Estilo del formulario de búsqueda */
+.search-form input[type="text"] {
+    padding: 8px;
+    width: 300px;
+    font-size: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+
+.search-form button {
+    padding: 8px 18px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.2s ease; 
+}
+
+.search-form button:hover {
+    background-color: rgb(3, 83, 168);
+    transform: scale(1.05); 
+}
+
+
+
+/* Estilo para el formulario de precios */
+.price-form input[type="number"] {
+    padding: 8px;
+    width: 120px;
+    font-size: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.price-form button {
+    padding: 8px 18px;
+    border: none;
+    background-color: #28a745;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.2s ease; 
+}
+.price-form button:hover {
+    background-color:rgb(2, 155, 38);
+    transform: scale(1.05); 
+}
+
+
+/* Botón limpiar búsqueda */
+#limpiar_busqueda {
+    padding: 8px 18px;
+    background-color: #6c757d;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-left: 20px;
+    border: none;
+    transition: background-color 0.3s ease, transform 0.2s ease; 
+}
+#limpiar_busqueda:hover {
+    background-color:rgb(69, 70, 71);
+    transform: scale(1.05); 
+}
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;  
+            position: fixed; 
+            top: 0;
+            left: 0;
+            z-index: 999;
+        }
+        
+        /* Estilo del título */
+        .header-title {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-title i {
+            margin-right: 10px; 
+            font-size: 40px; 
+            margin-bottom: 30px;
+        }
+        
+        /* Eliminar margen y relleno en el contenedor del texto y menú */
+        .header-left p, .header-right {
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* Menú de navegación */
+        .main-menu ul {
+            list-style-type: none;
+            display: flex;
+            gap: 30px;
+        }
+        
+        .main-menu ul li {
+            position: relative;
+        }
+        
+        .main-menu ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            font-size: 16px;
+            display: inline-block;
+            transition: color 0.3s ease, border-radius 0.3s ease; 
+        }
+        .main-menu ul li a:hover {
+            color: rgb(59, 131, 224);  
+            border-radius: 5px; 
+        }
+        
+        /* Estilos para el dropdown */
+        .dropdown .dropbtn {
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #1833ca;
+            min-width: 160px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        
+        .dropdown-content a {
+            color: rgb(0, 0, 0);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+         /* Clase para mostrar el dropdown */
+         .show {
+            display: block; 
+            opacity: 1; 
+        }
+        .dropdown-content a:hover {
+            background-color: #ddd;
+        }
+        
+        /* Mostrar el dropdown al pasar el cursor */
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        
+        .dropdown:hover .dropbtn {
+            color: rgb(59, 131, 224);
+        }
+        
+        /* Botón de Toggle (visible solo en pantallas pequeñas) */
+        .toggle-btn {
+            display: none;
+            background-color: #333;
+            border: none;
+            color: #fff;
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+        @media (max-width: 768px) {
+           
+            .container_busqueda {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        
+            .search-form input[type="text"], 
+            .price-form input[type="number"] {
+                width: 100%; 
+            }
+        
+            .label-price-form {
+                margin-bottom: 10px;
+            }
+        
+            .price-form input[type="number"] {
+                margin-bottom: 15px; 
+            }
+        
+            .price-form button {
+                margin-top: 10px; 
+            }
+            
+        }
+        /* Estilos para pantallas pequeñas (responsivas) */
+        @media (max-width: 900px) {
+            
+    /* Menu oculto por defecto */
+    .main-menu ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    /* Mostrar el menú cuando tenga la clase "active" */
+    .main-menu ul.active {
+        display: block;
+    }
+
+    /* Mostrar el botón de toggle en móviles */
+    .toggle-btn {
+        display: block;
+    }
+
+    /* Estilo de los enlaces cuando el menú está desplegado */
+    .main-menu ul li {
+        padding: 10px;
+        text-align: center;
+        width: 100%; 
+    }
+
+    /* Estilo del dropdown en móviles */
+    .dropdown-content {
+        position: static;
+        background-color: #444;
+        width: 100%;
+    }
+    
+    
+}
+@media (max-width: 1024px) {
+    
+    /* Asegura que el contenedor ocupe todo el ancho */
+    .reviews-seccion {
+        width: 100%;
+        padding: 10px;
+    }
+  
+    /* Ajustes para que las reseñas no se desborden */
+    .review {
+        word-wrap: break-word; 
+        overflow-wrap: break-word;
+        margin-bottom: 15px; 
+    }
+
+    /* Asegura que el texto dentro de la reseña se ajuste */
+    .review p {
+        white-space: normal; 
+        word-break: break-word; 
+    }
+    
+    /* Cuando la pantalla es pequeña, apilamos los contenedores */
+    #modalContainerPubliImg {
+        display: flex;
+        flex-direction: column; 
+        align-items: center; 
+    }
+
+    .container_5_1 {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .container_5_2, .container_5_3 {
+        width: 100%; 
+        text-align: left; 
+    }
+
+    .publication-info {
+        padding: 10px;
+    }
+
+    .publication-img {
+        width: 100%; 
+        height: auto; 
+    }
+    
+}
+
+.error {
+    color: red;
+    font-size: 12px;
+}
+
+/* Estilos para el modal con fondo grisáceo */
+.modalImg {
+    display: none;  
+    position: fixed; 
+    z-index: 9999;  
+    left: 0;
+    top: 0;
+    width: 100%;  
+    height: 100%;  
+    background-color: rgba(0, 0, 0, 0.7);  
+    justify-content: center;  
+    align-items: center;  
+    overflow: hidden;
+}
+
+/* El contenido de la imagen */
+.modalImg .modal-content {
+    max-width: 90%; 
+    max-height: 80%;  
+    margin: auto;
+    display: block;
+    border-radius: 10px;  
+}
+
+/* El botón de cerrar */
+.modalImg .close-btn {
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* El título del modal */
+#modalCaption {
+    text-align: center;
+    color: white;
+    padding: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-top: 10px;
+}
+
+/* Modal Perfil*/
+#modalPerfil, #modalEditarPerfil {
+    display: none; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); 
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    overflow: auto; 
+}
+
+.modal-content {
+    background-color: white;
+    width: 80%;
+    max-width: 70%;
+    padding: 20px;
+    border-radius: 10px;
+    position: relative;
+    overflow-y: auto; 
+    max-height: 100vh;
+}
+
+.modal-header {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.modal-body {
+    margin-bottom: 20px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* Estilos del ícono de perfil */
+.profile-icon {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.profile-icon i {
+    margin-top: 4px;
+    font-size: 30px;
+    margin-right: 10px;
+    transition: transform 0.3s ease;
+}
+
+.profile-icon span {
+    margin-top: 4px;
+    transition: opacity 0.3s ease;
+}
+
+
+.profile-info-row {
+display: flex;
+justify-content: space-between;
+margin-bottom: 2.5%; 
+}
+
+.profile-info-item {
+flex: 1; 
+}
+
+.profile-info-item strong {
+font-size: 22px;
+display: block;
+margin-bottom: 2px; 
+}
+
+.profile-info-item p {
+font-size: 28px;
+margin-top: 0;
+margin-bottom: 0;
+margin: 0; 
+color:rgb(46, 45, 45); 
+}
+/* Efecto cuando el mouse pasa por encima del icono */
+.profile-icon:hover {
+transform: scale(1.1);  
+}
+
+.profile-icon:hover i {
+transform: rotate(360deg);
+}
+
+.profile-icon:hover span {
+opacity: 0.8; 
+}
+.btn-container {
+display: flex;
+justify-content: center; 
+align-items: center;     
+width: 100%;             
+margin-top: 20px;         
+}
+.btn_modal_perfil {
+padding: 1.5% 3% 1.5% 3%;
+margin-bottom: 0%;
+background-color: rgb(97, 155, 4);  
+border-radius: 15px; 
+color: white;
+text-align: center;
+transition: all 0.3s ease; 
+border: 2px solid transparent; 
+font-size: 18px; 
+cursor: pointer; 
+}
+
+/* Efecto hover del botón */
+.btn_modal_perfil:hover {
+
+margin-bottom: 0%;
+background-color: rgb(15, 172, 10); 
+transform: scale(1.1); 
+box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
+border: none; 
+}
+
+/* Estilo del texto dentro del botón */
+.btn_modal_perfil p {
+color: rgb(255, 255, 255);
+font-size: 20px;
+margin: 0; 
+transition: all 0.3s ease; 
+}
+
+/* Efecto hover sobre el texto */
+.btn_modal_perfil:hover p {
+color: white; 
+}
+
+/* Estilo de los inputs en el modal de editar */
+input[type="text"], input[type="email"] {
+width: 100%;
+padding: 5px;
+border: 1px solid #ddd;
+border-radius: 5px;
+margin-top: 5px;
+font-size: 20px;
+color: #333;
+}
+
+
+/* Estilos para las opciones de perfil */
+.profile-options {
+display: none; 
+position: absolute;
+background-color:rgb(29, 29, 29);
+min-width: 160px;
+box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+z-index: 1;
+border-radius: 5px;
+margin-top: 90px;
+text-align: center;
+}
+
+.profile-options a {
+color: rgb(255, 255, 255);
+padding: 12px 16px;
+text-decoration: none;
+display: block;
+}
+
+.profile-options a:hover {
+background-color: rgb(29, 29, 29);
+}
+
+/* Mostrar las opciones al pasar el ratón sobre el icono */
+.profile-icon:hover .profile-options {
+display: block;
+}
+.profile-icon.active .profile-options {
+display: block;
+}
+
+
+.container_publicaciones {
+display: flex;
+flex-wrap: wrap;
+gap: 40px;
+padding: 30px;
+}
+
+.row {
+display: flex;
+flex-wrap: wrap;
+gap: 40px;
+width: 100%;
+}
+
+.publication-card {
+flex: 1 1 30%; 
+box-sizing: border-box;
+border: 1px solid #ddd; 
+border-radius: 8px; 
+padding: 10px;
+background-color: #f9f9f9;
+box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); 
+transition: transform 0.3s, box-shadow 0.3s; 
+}
+
+.publication-card:hover {
+transform: scale(1.05); 
+box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
+}
+
+
+/* Estilo para la imagen dentro de las publicaciones */
+.publication-img {
+    
+width: 100%;
+height: auto; 
+border-radius: 10px;
+box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+transition: transform 0.3s ease, box-shadow 0.3s ease; 
+}
+
+
+.publication-card {
+color: inherit;  
+text-decoration: none;  
+}
+
+.publication-card:hover {
+color: inherit;  
+text-decoration: none;  
+}
+
+.publication-card div {
+text-decoration: none;  
+}
+
+#modalContainerPubliImg .modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8); 
+    overflow: auto;
+    text-align: center;
+}
+
+#modalContainerPubliImg .modal-content {
+    max-width: 100%;
+    max-height: 100%;
+    margin: auto;
+}
+
+#modalContainerPubliImg .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 25px;
+    color: #fff;
+    font-size: 36px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+#modalContainerPubliImg .close-btn:hover {
+    color: #ddd;
+}
+.txt_publi_1{
+    font-size: 40px;
+    color: rgba(0, 0, 0);
+}
+.txt_publi_2{
+    padding: 0px 0px 10px 0px;
+    font-size: 25px;
+    color: rgba(0, 0, 0);
+}
+.txt_publi_3{
+    padding: 0px 0px 10px 0px;
+    font-size: 18px;
+    color: rgba(0, 0, 0);
+}
+.txt_publi_4{
+    padding: 0px 0px 20px 0px;
+   
+}
+.txt_publi_5{
+    padding: 3px 0px 3px 0px;
+    font-size: 18px;
+   
+}
+/* Estilo general para la sección de reseñas */
+#reviews .reviews-seccion {
+    background-color: #f4f4f9;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#reviews .reviews-seccion h3 {
+    font-size: 40px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+
+
+/* Estilo para las reseñas */
+#reviews .review {
+    overflow-wrap: break-word; 
+    word-wrap: break-word; 
+    white-space: normal;
+    background-color: #fff;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#reviews .review p {
+    margin: 10px 0;
+    color: #333;
+    font-size: 20px;
+}
+
+#reviews .review strong {
+    color: #3498db; 
+}
+
+#reviews .review em {
+    color: #888;
+    font-style: italic;
+}
+
+#reviews .review .calificacion {
+    font-weight: bold;
+    color: #f39c12; 
+}
+
+/* Estilo para cuando no hay reseñas */
+#reviews .reviews-seccion p.no-reviews {
+    font-size: 16px;
+    color: #888;
+    text-align: center;
+}
+
+/* Modal general de reseña */
+#modalReseña {
+    display: none; 
+    position: fixed;
+    z-index: 1; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); 
+    overflow: auto; 
+}
+
+/* Contenido del modal de reseña */
+#modalReseña .modal-content {
+    background-color: white;
+    margin: 10% auto; 
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 1300px; 
+    height: 400px;
+    border-radius: 10px;
+}
+
+/* Estilo para el botón de cerrar del modal */
+#modalReseña .close-btn {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 25px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#modalReseña .close-btn:hover,
+#modalReseña .close-btn:focus {
+    color: black;
+    text-decoration: none;
+}
+
+/* Estilo del botón para abrir el modal */
+#openModalReseña {
+    background-color:rgb(77, 198, 219); 
+    color: white;
+        margin: 0 auto; 
+         display: block;
+    padding: 20px 35px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 24px;
+    transition: background-color 0.3s ease, transform 0.3s ease; 
+}
+
+/* Efecto de hover con color más oscuro */
+#openModalReseña:hover {
+    background-color: rgb(44, 164, 211); 
+    transform: scale(1.05); 
+}
+
+/* Estilo del formulario dentro del modal de reseña */
+#modalReseña form {
+    display: flex;
+    flex-direction: column;
+}
+
+#modalReseña form label,
+#modalReseña form select,
+#modalReseña form textarea,
+#modalReseña form button {
+    margin-bottom: 5px;
+font-size: 20px;
+
+}
+
+#modalReseña form button {
+    width: 40%;
+    background-color:rgb(81, 196, 5);
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 20px;
+}
+
+#modalReseña form button:hover {
+    background-color: #45a049;
+}
+
+#modalReseña form textarea {
+padding: 5px;
+    resize: vertical;
+    height: 100px;
+    font-size: 20px;
+}
+
+
