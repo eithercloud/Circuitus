@@ -279,17 +279,17 @@ form input[type="submit"]:hover {
 </div>
 <h2 id="titulo-publicar">Editar Componente Electrónico</h2>
 
-<form action="actualizar_publicacion.php" method="POST" enctype="multipart/form-data" class="form-container">
+<form action="actualizar_publicacion.php" method="POST" enctype="multipart/form-data" class="form-container" id="publicacionForm">
     <input type="hidden" name="id_componente" value="<?php echo $row['id']; ?>">
 
     <label for="nombre">Nombre del Componente:</label>
-    <input type="text" id="nombre" name="nombre" value="<?php echo $row['nombre']; ?>" required>
+    <input type="text" id="nombre" name="nombre" value="<?php echo $row['nombre']; ?>" required maxlength="30">
 
     <label for="tipo">Tipo del Componente:</label>
-    <input type="text" id="tipo" name="tipo" value="<?php echo $row['tipo']; ?>" required>
+    <input type="text" id="tipo" name="tipo" value="<?php echo $row['tipo']; ?>" required maxlength="30">
 
     <label for="descripcion">Descripción:</label>
-    <textarea id="descripcion" name="descripcion" rows="4" required><?php echo $row['descripcion']; ?></textarea>
+    <textarea id="descripcion" name="descripcion" rows="4" required maxlength="300"><?php echo $row['descripcion']; ?></textarea>
 
     <label for="estado">Estado del Componente:</label>
     <select id="estado" name="estado" required>
@@ -299,10 +299,10 @@ form input[type="submit"]:hover {
     </select>
 
     <label for="precio_diario">Precio Diario de Alquiler:</label>
-    <input type="number" id="precio_diario" name="precio_diario" value="<?php echo $row['precio_diario']; ?>" required>
+    <input type="number" id="precio_diario" name="precio_diario" value="<?php echo $row['precio_diario']; ?>" required min="1" max="99999">
 
     <label for="cantidad">Cantidad Disponible:</label>
-<input type="number" id="cantidad" name="cantidad" min="1" required value="<?php echo $row['cantidad']; ?>" required>
+<input type="number" id="cantidad" name="cantidad" min="1" value="<?php echo $row['cantidad']; ?>" required min="1" max="999">
 
     <label for="imagen">Imagen:</label>
     <input type="file" id="imagen" name="imagen" required>
@@ -353,7 +353,81 @@ window.addEventListener('load', () => {
         }
     }
 });
+
+const descTextarea = document.getElementById('descripcion');
+const descCharCount = document.getElementById('descCharCount');
+const fechaInicio = document.getElementById('fecha_inicio');
+const fechaFin = document.getElementById('fecha_fin');
+const fechaError = document.getElementById('fechaError');
+
+// Contador de caracteres en descripción
+descTextarea.addEventListener('input', function() {
+    descCharCount.textContent = this.value.length + '/1000 caracteres';
+    if (this.value.length >= 900) {
+        descCharCount.style.color = 'red';
+    } else {
+        descCharCount.style.color = 'gray';
+    }
+});
+
+// Validar que fecha_fin sea posterior a fecha_inicio
+fechaFin.addEventListener('change', function() {
+    if (fechaInicio.value && fechaFin.value) {
+        const inicio = new Date(fechaInicio.value);
+        const fin = new Date(fechaFin.value);
+        
+        if (fin <= inicio) {
+            fechaError.style.display = 'block';
+            fechaFin.style.borderColor = 'red';
+        } else {
+            fechaError.style.display = 'none';
+            fechaFin.style.borderColor = 'green';
+        }
+    }
+});
+
+fechaInicio.addEventListener('change', function() {
+    if (fechaInicio.value && fechaFin.value) {
+        const inicio = new Date(fechaInicio.value);
+        const fin = new Date(fechaFin.value);
+        
+        if (fin <= inicio) {
+            fechaError.style.display = 'block';
+            fechaFin.style.borderColor = 'red';
+        } else {
+            fechaError.style.display = 'none';
+            fechaFin.style.borderColor = 'green';
+        }
+    }
+});
+
+// Validación al enviar el formulario
+document.getElementById('publicacionForm').addEventListener('submit', function(event) {
+    // Validar descripción
+    if (descTextarea.value.length > 1000) {
+        event.preventDefault();
+        alert('La descripción no puede exceder 1000 caracteres.');
+        return;
+    }
+    
+    // Validar fechas
+    if (!fechaInicio.value || !fechaFin.value) {
+        event.preventDefault();
+        alert('Debes completar ambas fechas.');
+        return;
+    }
+    
+    const inicio = new Date(fechaInicio.value);
+    const fin = new Date(fechaFin.value);
+    
+    if (fin <= inicio) {
+        event.preventDefault();
+        alert('La fecha de fin debe ser posterior a la fecha de inicio.');
+        return;
+    }
+});
 </script>
+
 <script src="JS/js_configuraciones.js"></script>
 <script src="JS/js_mensajes.js"></script>
 </body>

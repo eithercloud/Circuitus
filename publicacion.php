@@ -29,13 +29,13 @@ function enviarCorreo($correoDestinatario, $nombrePublicacion) {
         $mail->isSMTP();
         $mail->Host = 'smtp.gmail.com';
         $mail->SMTPAuth = true;
-        $mail->Username = 'eithercloud2003@gmail.com'; 
-        $mail->Password = 'umzwsmehjcecvjtm'; 
+        $mail->Username = 'CORREO@CORREO.COM'; 
+        $mail->Password = ''; 
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
   
 
         // Destinatario
-        $mail->setFrom('eithercloud2003@gmail.com', 'Circuitus');
+        $mail->setFrom('CORREO@CORREO.COM', 'Circuitus');
         $mail->addAddress($correoDestinatario); // Correo del usuario
 
         // Contenido del correo
@@ -161,18 +161,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['calificacion']) && iss
     }
 }
 if (!empty($row['disponibilidad']) && $row['disponibilidad']) {
-    // Reemplaza con tu access token real (ya estaba en el archivo)
-    MercadoPago\SDK::setAccessToken("APP_USR-7876800349920507-041414-c37b2685284d2d7e06ad6eecf9a6b309-2383574881");
+    // Reemplaza con tu access token 
+    MercadoPago\SDK::setAccessToken("APP_USR-");
 
     $preference = new MercadoPago\Preference();
 
     // Configurar las URLs de retorno
     $preference->back_urls = array(
-       "success" => "https://e94f69035680.ngrok-free.app/Circuitus/historial.php",
+       "success" => "/Circuitus/historial.php",
        "failure" => "http://localhost/Circuitus/panel_usuario.php",
        "pending" => "http://localhost/Circuitus/panel_usuario.php"
     );
-    $preference->notification_url = "https://e94f69035680.ngrok-free.app/Circuitus/webhook.php";
+    $preference->notification_url = "/Circuitus/webhook.php";
 
     // Crear un ítem para la preferencia
     $item = new MercadoPago\Item();
@@ -596,7 +596,7 @@ $conn->close();
 <?php if (!empty($preference) && isset($preference->id)): ?>
 <script src="https://sdk.mercadopago.com/js/v2"></script>
 <script>
-  const mp = new MercadoPago("APP_USR-374c42fc-a675-4632-ba71-270d97cc67d4", { locale: 'es-MX' });
+  const mp = new MercadoPago("APP_USR", { locale: 'es-MX' });
   mp.checkout({
       preference: { id: '<?php echo $preference->id; ?>' }
   }).render({

@@ -1,24 +1,38 @@
 {
 	"folders": {},
 	"connections": {
-		"mysql8-1999d320e52-353369213d6e1e29": {
+		"mariaDB-199a1184023-3f52f1c8ac17f8fa": {
 			"provider": "mysql",
-			"driver": "mysql8",
+			"driver": "mariaDB",
 			"name": "localhost",
 			"save-password": true,
 			"configuration": {
 				"host": "localhost",
-				"port": "3306",
+				"port": "3307",
 				"database": "circuitus",
-				"url": "jdbc:mysql://localhost:3306/circuitus",
+				"url": "jdbc:mariadb://localhost:3307/circuitus",
 				"configurationType": "MANUAL",
 				"type": "dev",
 				"closeIdleConnection": true,
-				"properties": {
-					"rewriteBatchedStatements": "true",
-					"connectTimeout": "20000",
-					"enabledTLSProtocols": "TLSv1,TLSv1.1,TLSv1.2,TLSv1.3"
+				"provider-properties": {
+					"@dbeaver-show-all-dbs@": "true"
 				},
+				"auth-model": "native"
+			}
+		},
+		"mysql8-19a5770d314-42c6c2ed08ef3b99": {
+			"provider": "mysql",
+			"driver": "mysql8",
+			"name": "bulkmatic",
+			"save-password": true,
+			"configuration": {
+				"host": "localhost",
+				"port": "3306",
+				"database": "bulkmatic",
+				"url": "jdbc:mysql://localhost:3306/bulkmatic",
+				"configurationType": "MANUAL",
+				"type": "dev",
+				"closeIdleConnection": true,
 				"provider-properties": {
 					"@dbeaver-show-all-dbs@": "true"
 				},

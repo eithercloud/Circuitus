@@ -111,6 +111,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </form>
     </div>
     <br><br>
-<?php include(__DIR__ . '/../footer_1.php'); ?>
+<?php include(__DIR__ . '/../footer_2.php'); ?>
 </body>
 </html>

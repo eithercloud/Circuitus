@@ -14,7 +14,7 @@ if ($conn->connect_error) {
 
 // SDK MercadoPago
 require __DIR__.'/vendor/autoload.php';
-MercadoPago\SDK::setAccessToken("APP_USR-7876800349920507-041414-c37b2685284d2d7e06ad6eecf9a6b309-2383574881");
+MercadoPago\SDK::setAccessToken("APP_USR-");
 
 // Captura del webhook
 $input = file_get_contents("php://input");

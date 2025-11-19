@@ -433,13 +433,13 @@ body.dark-mode .chart-container {
     <h2>Registrar Administrador</h2>
     <form action="registrar_admin.php" method="post" class="form-admin">
       <label for="nombre">Nombre:</label>
-      <input type="text" name="nombre" id="nombre" required>
+      <input type="text" name="nombre" id="nombre" maxlength="30" required>
 
       <label for="correo">Correo:</label>
-      <input type="email" name="correo" id="correo" required>
+      <input type="email" name="correo" id="correo" maxlength="25" required>
 
       <label for="contraseña">Contraseña:</label>
-      <input type="password" name="contraseña" id="contraseña" required>
+      <input type="password" name="contraseña" id="contraseña" maxlength="25" required>
 
       <button type="submit" class="btn-admin-submit">Registrar</button>
     </form>

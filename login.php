@@ -56,13 +56,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $mail->isSMTP();
                 $mail->Host = 'smtp.gmail.com';
                 $mail->SMTPAuth = true;
-                $mail->Username = 'eithercloud2003@gmail.com'; 
-                $mail->Password = 'umzwsmehjcecvjtm';
+                $mail->Username = 'CORREO@CORREO.COM'; 
+                $mail->Password = '';
                 $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
                 $mail->Port = 587;
                 
                 // Remitente y destinatarios
-                $mail->setFrom('eithercloud2003@gmail.com', 'Usuario');
+                $mail->setFrom('CORREO@CORREO.COM', 'Usuario');
                 $mail->addAddress($row['correo'], $row['nombre']); // Enviar correo al usuario
                 
                 // Contenido del correo de confirmación

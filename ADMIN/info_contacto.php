@@ -48,7 +48,6 @@ $result = $conn->query($sql);
 <head>
     <meta charset="UTF-8">
     <title>Contactos Registrados</title>
-    <!-- Font Awesome CDN -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/js/bootstrap.bundle.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -61,11 +60,12 @@ $result = $conn->query($sql);
         tr:nth-child(even) { background: #f9f9f9; }
 
         /* Botón modal */
-        .btn-modal_des { padding: 5px 10px; border: none; border-radius: 5px; background-color: #17a2b8; color: white; cursor: pointer; font-size: 13px; }
+        .btn-modal_des { padding: 5px 10px; border: none; border-radius: 5px; background-color: #17a2b8; color: white; cursor: pointer; font-size: 13px; transition: 0.3s; }
+        .btn-modal_des:hover { background-color: #138496; }
 
         .modal_des { display: none; position: fixed; z-index: 999; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.5); }
 
-        .modal_des-content { background-color: #ffffffff; margin: 10% auto; padding: 20px; border-radius: 8px; width: 50%; position: relative; }
+        .modal_des-content { background-color: #ffffff; margin: 10% auto; padding: 20px; border-radius: 8px; width: 50%; position: relative; max-height: 80vh; overflow-y: auto; }
 
         .close_des { color: #aaa; position: absolute; top: 10px; right: 20px; font-size: 28px; font-weight: bold; cursor: pointer; }
         .close_des:hover { color: black; }
@@ -89,31 +89,29 @@ $result = $conn->query($sql);
         .buscar-pagina { margin-top: 15px; text-align: center; }
         .buscar-pagina input { padding: 6px; width: 60px; text-align: center; border: 1px solid #007bff; border-radius: 5px; }
         .buscar-pagina button { padding: 6px 12px; border: none; border-radius: 5px; background: #007bff; color: white; cursor: pointer; }
-/* Buscador */
+
         .buscador { margin-bottom: 15px; text-align: left; }
         .buscador input[type="text"] { padding: 6px; width: 250px; border: 1px solid #007bff; border-radius: 5px; }
         .buscador button { padding: 6px 12px; border: none; border-radius: 5px; background: #007bff; color: white; cursor: pointer; }
-    /* Boton Panel Admin */
-        .btn-dashboard {
-    display: inline-block;
-    background-color: #81baf8ff;
-    color: white;
-    font-size: 16px;
-    font-weight: 600;
-    padding: 12px 20px;
-    border-radius: 8px;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    margin-top: 20px;
-}
 
-.btn-dashboard:hover {
-    background-color: #0056b3;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-}
+        .btn-dashboard { display: inline-block; background-color: #81baf8ff; color: white; font-size: 16px; font-weight: 600; padding: 12px 20px; border-radius: 8px; text-decoration: none; transition: all 0.3s ease; margin-top: 20px; }
+        .btn-dashboard:hover { background-color: #0056b3; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); }
 
+        /* Modal para archivos */
+        .modal_archivo { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0, 0, 0, 0.6); }
+        .modal_archivo-content { background-color: #ffffff; margin: 5% auto; padding: 20px; border-radius: 8px; width: 80%; max-width: 900px; position: relative; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); }
+        .close_archivo { color: #aaa; position: absolute; top: 10px; right: 20px; font-size: 28px; font-weight: bold; cursor: pointer; transition: color 0.3s ease; }
+        .close_archivo:hover { color: black; }
 
+        .archivo-container { margin-top: 20px; text-align: center; max-height: 600px; overflow: auto; }
+        .archivo-container img { max-width: 100%; max-height: 550px; border-radius: 5px; }
+        .archivo-container iframe { width: 100%; height: 550px; border: 1px solid #ddd; border-radius: 5px; }
+        .archivo-container .archivo-texto { background: #f5f5f5; padding: 20px; text-align: left; border-radius: 5px; max-height: 550px; overflow-y: auto; white-space: pre-wrap; word-wrap: break-word; font-family: 'Courier New', monospace; font-size: 13px; }
+        .archivo-no-soportado { padding: 40px; color: #666; font-size: 16px; }
+
+        .btn-ver-archivo, .btn-descargar-archivo { padding: 5px 10px; margin: 0 3px; border: none; border-radius: 5px; background-color: #28a745; color: white; text-decoration: none; cursor: pointer; font-size: 12px; }
+        .btn-ver-archivo:hover, .btn-descargar-archivo:hover { background-color: #218838; }
+        .sin-archivo { color: #999; font-size: 12px; }
     </style>
 </head>
 <body>
@@ -158,40 +156,53 @@ $result = $conn->query($sql);
         <?php if ($result->num_rows > 0): ?>
             <?php while($row = $result->fetch_assoc()): ?>
                 <tr>
-                    <td><?= $row['id'] ?></td>
-                    <td><a href="info_usuario.php?id=<?= $row['id_usuario'] ?>"><?= $row['id_usuario'] ?></a></td>
+                    <td><?php echo htmlspecialchars($row['id']); ?></td>
+                    <td><?php echo htmlspecialchars($row['id_usuario']); ?></td>
                     <td>
                         <button class="btn-modal_des" onclick="openModal('modal_msg<?= $row['id'] ?>')">Ver</button>
                         <div id="modal_msg<?= $row['id'] ?>" class="modal_des">
                             <div class="modal_des-content">
                                 <span class="close_des" onclick="closeModal('modal_msg<?= $row['id'] ?>')">&times;</span>
-                                <h3>Mensaje</h3>
+                                <h3>Mensaje de Contacto</h3>
                                 <p><?= htmlspecialchars($row['mensaje']) ?></p>
                             </div>
                         </div>
                     </td>
                     <td>
-                        <?php if($row['archivo']): ?>
-                            <a href="contacto_archivos/<?= $row['archivo'] ?>" target="_blank">
-                                <button class="btn-modal_des">Ver Archivo</button>
-                            </a>
+                        <?php 
+                        $archivo = isset($row['archivo']) ? $row['archivo'] : '';
+                        $ruta = __DIR__ . '/../contacto_archivos/' . $archivo;
+                        if (!empty($archivo) && file_exists($ruta)): ?>
+                            <button class="btn-ver-archivo" onclick="openArchivoModal('modal_archivo<?= $row['id'] ?>', <?= $row['id'] ?>)">Ver Archivo</button>
+                            <a href="download_contacto.php?id=<?php echo (int)$row['id']; ?>&dl=1" class="btn-descargar-archivo">Descargar</a>
+                            
+                            <!-- Modal para visualizar archivo -->
+                            <div id="modal_archivo<?= $row['id'] ?>" class="modal_archivo">
+                                <div class="modal_archivo-content">
+                                    <span class="close_archivo" onclick="closeArchivoModal('modal_archivo<?= $row['id'] ?>')">&times;</span>
+                                    <h3>Archivo: <?= htmlspecialchars(basename($archivo)) ?></h3>
+                                    <div id="archivo-container<?= $row['id'] ?>" class="archivo-container">
+                                        <p>Cargando archivo...</p>
+                                    </div>
+                                </div>
+                            </div>
                         <?php else: ?>
-                            N/A
+                            <span class="sin-archivo">Sin archivo</span>
                         <?php endif; ?>
                     </td>
-                    <td><?= $row['fecha_envio'] ?></td>
+                    <td><?php echo htmlspecialchars($row['fecha_envio']); ?></td>
                     <td>
                         <div class="dropdown_btn">
                             <button class="dropbtn">Acciones</button>
                             <div class="dropdown_btn-content">
-                               <a href="info_usuario.php?id=<?= $row['id'] ?>">Usuarios</a>
-                                 <a href="info_componentes.php?id=<?= $row['id'] ?>">Componentes</a>
-                   <a href="info_alquiler.php?id=<?= $row['id'] ?>">Alquileres</a>
-                   <a href="info_reseña.php?id=<?= $row['id'] ?>">Reseñas</a>
-                    <a href="info_pagos.php?id=<?= $row['id'] ?>">Pagos</a>
-                       <a href="info_contacto.php?id=<?= $row['id'] ?>">Contacto</a>
-                        <a href="info_sesiones.php?id=<?= $row['id'] ?>">Sesiones</a>
-                        <a href="info_administrador.php?id=<?= $row['id'] ?>">Administradores</a>
+                                <a href="info_usuario.php?id=<?= $row['id'] ?>">Usuarios</a>
+                                <a href="info_componentes.php?id=<?= $row['id'] ?>">Componentes</a>
+                                <a href="info_alquiler.php?id=<?= $row['id'] ?>">Alquileres</a>
+                                <a href="info_reseña.php?id=<?= $row['id'] ?>">Reseñas</a>
+                                <a href="info_pagos.php?id=<?= $row['id'] ?>">Pagos</a>
+                                <a href="info_contacto.php?id=<?= $row['id'] ?>">Contacto</a>
+                                <a href="info_sesiones.php?id=<?= $row['id'] ?>">Sesiones</a>
+                                <a href="info_administrador.php?id=<?= $row['id'] ?>">Administradores</a>
                             </div>
                         </div>
                     </td>
@@ -231,21 +242,90 @@ $result = $conn->query($sql);
 
 <a href="panel_admin.php" class="btn-dashboard">Volver a Dashboard</a>
 <script>
+// Funciones para modales de mensajes
 function openModal(id) {
     document.getElementById(id).style.display = "block";
 }
+
 function closeModal(id) {
     document.getElementById(id).style.display = "none";
 }
+</script>
+<script>
+// Funciones para modales de archivos
+function openArchivoModal(modalId, idContacto) {
+    const modal = document.getElementById(modalId);
+    const container = document.getElementById('archivo-container' + idContacto);
+    
+    fetch('get_archivo.php?id=' + idContacto)
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const archivo = data.archivo;
+                const extension = archivo.split('.').pop().toLowerCase();
+                
+                container.innerHTML = '';
+                
+                if (['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'].includes(extension)) {
+                    const img = document.createElement('img');
+                    img.src = '../contacto_archivos/' + archivo;
+                    img.alt = 'Imagen';
+                    img.onerror = function() {
+                        container.innerHTML = '<p class="archivo-no-soportado">Error al cargar la imagen.</p>';
+                    };
+                    container.appendChild(img);
+                }
+                else if (extension === 'pdf') {
+                    const iframe = document.createElement('iframe');
+                    iframe.src = '../contacto_archivos/' + archivo;
+                    container.appendChild(iframe);
+                }
+                else if (['txt', 'md', 'json', 'xml', 'csv'].includes(extension)) {
+                    fetch('../contacto_archivos/' + archivo)
+                        .then(res => res.text())
+                        .then(text => {
+                            const pre = document.createElement('div');
+                            pre.className = 'archivo-texto';
+                            pre.textContent = text;
+                            container.appendChild(pre);
+                        })
+                        .catch(() => {
+                            container.innerHTML = '<p class="archivo-no-soportado">Error al cargar el archivo de texto.</p>';
+                        });
+                }
+                else {
+                    container.innerHTML = '<p class="archivo-no-soportado">Tipo de archivo no soportado para vista previa.<br>Descarga el archivo para verlo.</p>';
+                }
+            } else {
+                container.innerHTML = '<p class="archivo-no-soportado">Error: ' + data.message + '</p>';
+            }
+        })
+        .catch(error => {
+            container.innerHTML = '<p class="archivo-no-soportado">Error al cargar el archivo.</p>';
+            console.error('Error:', error);
+        });
+    
+    modal.style.display = 'block';
+}
+
+function closeArchivoModal(modalId) {
+    document.getElementById(modalId).style.display = 'none';
+}
+// Cerrar modales al hacer clic fuera
+window.onclick = function(event) {
+    if (event.target.classList.contains('modal_des')) {
+        event.target.style.display = "none";
+    }
+    if (event.target.classList.contains('modal_archivo')) {
+        event.target.style.display = "none";
+    }
+}
+
+function getExtensionFromFilename(filename) {
+    return filename.split('.').pop();
+}
 
 
-// Modales existentes
-function openModal(id) {
-    document.getElementById(id).style.display = "block";
-}
-function closeModal(id) {
-    document.getElementById(id).style.display = "none";
-}
 </script>
 
 </body>

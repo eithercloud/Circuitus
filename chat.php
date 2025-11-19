@@ -81,7 +81,17 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['mensaje'])) {
     $mensaje = $_POST['mensaje'];
     $id_emisor = $_SESSION['id'];
     $id_receptor = $_GET['usuario_id']; // Obtener el usuario_id desde la URL
-
+ // Validar longitud máxima (ejemplo: 200 caracteres)
+    if (strlen($mensaje) > 200) {
+        echo "<script>alert('El mensaje no puede exceder 500 caracteres. Actual: " . strlen($mensaje) . "');</script>";
+        exit();
+    }
+    
+    // Validar que no esté vacío
+    if (trim($mensaje) === '') {
+        echo "<script>alert('El mensaje no puede estar vacío.');</script>";
+        exit();
+    }
     // Insertar el mensaje en la base de datos
     $insert_sql = "INSERT INTO mensaje (id_emisor, id_receptor, mensaje) VALUES (?, ?, ?)";
     $stmt = $conn->prepare($insert_sql);
@@ -419,8 +429,8 @@ textarea[name="nuevo_mensaje"] {
     <div class="modal-content">
         <span class="close-btn" id="closeSendMessageModalBtn">&times;</span>
         <h3>Enviar Mensaje</h3>
-        <form id="sendMessageForm" method="POST" action="chat.php?usuario_id=<?php echo $usuario_id; ?>">
-            <textarea name="mensaje" id="sendMensaje" required placeholder="Escribe tu mensaje aquí..."></textarea><br>
+        <form id="sendMessageForm" method="POST"  required action="chat.php?usuario_id=<?php echo $usuario_id; ?>">
+            <textarea name="mensaje"  maxlength="200" id="sendMensaje" required placeholder="Escribe tu mensaje aquí..."></textarea><br>
             <button type="submit" class="btn-send-msg">Enviar</button>
         </form>
     </div>
@@ -432,7 +442,7 @@ textarea[name="nuevo_mensaje"] {
         <span class="close-btn" id="closeEditMessageModalBtn">&times;</span>
         <h3 id="editModalTitle">Editar Mensaje</h3>
         <form id="editMessageForm" method="POST" action="chat.php?usuario_id=<?php echo $usuario_id; ?>">
-    <textarea name="mensaje" id="editMensaje" required placeholder="Escribe tu mensaje aquí..."></textarea><br>
+    <textarea name="mensaje" id="editMensaje" maxlength="200" required placeholder="Escribe tu mensaje aquí..."></textarea><br>
     <input type="hidden" name="mensaje_id" id="editMensajeId" /> 
     <input type="hidden" name="accion" value="editar" /> 
     <button type="submit" class="button-edit-msg">Actualizar</button>

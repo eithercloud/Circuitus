@@ -70,6 +70,15 @@ tr:nth-child(even) { background: #f9f9f9; }
 .paginacion a, .paginacion span { padding: 8px 12px; margin: 0 3px; border: 1px solid #007bff; border-radius: 5px; color: #007bff; text-decoration: none; }
 .paginacion a.active, .paginacion span.active { background: #007bff; color: white; font-weight: bold; }
 .paginacion a.disabled { color: #aaa; border-color: #ccc; pointer-events: none; }
+
+   /* Botón desplegable */
+        .dropdown_btn { position: relative; display: inline-block; }
+        .dropbtn { background-color: #007bff; color: white; padding: 10px 16px; border: none; border-radius: 6px; cursor: pointer; }
+        .dropdown_btn-content { display: none; position: absolute; background-color: #f9f9f9; min-width: 120px; box-shadow: 0px 8px 16px rgba(0,0,0,0.2); border-radius: 6px; z-index: 1; }
+        .dropdown_btn-content a { color: black; padding: 10px 14px; text-decoration: none; display: block; font-size: 14px; }
+        .dropdown_btn-content a:hover { background-color: #ddd; }
+        .dropdown_btn:hover .dropdown_btn-content { display: block; }
+        .dropdown_btn:hover .dropbtn { background-color: #0056b3; }
 /* Buscador */
 .buscador { margin-bottom: 15px; text-align: left; }
 .buscador input[type="text"] { padding: 6px; width: 250px; border: 1px solid #007bff; border-radius: 5px; }
@@ -162,6 +171,18 @@ tr:nth-child(even) { background: #f9f9f9; }
                                 <p><strong>Monto:</strong> $<?= number_format($row['monto'],2) ?></p>
                                 <p><strong>Estado:</strong> <?= htmlspecialchars($row['estado']) ?></p>
                                 <p><strong>Fecha Pago:</strong> <?= $row['fecha_pago'] ?></p>
+                            </div>
+                        </div>
+                    </td>
+                     <td>
+                        <!-- Botón desplegable de Acciones -->
+                        <div class="dropdown_btn">
+                            <button class="dropbtn">Acciones</button>
+                            <div class="dropdown_btn-content">
+                                <a href="info_usuario.php?id=<?= $row['id_usuario'] ?>">Ver Usuario</a>
+                                <a href="info_componentes.php?id=<?= $row['id_publicacion'] ?>">Ver Componente</a>
+                                <a href="info_alquiler.php?id=<?= $row['id'] ?>">Ver Alquiler</a>
+                                <a href="info_pagos.php?id=<?= $row['id'] ?>">Detalles Pago</a>
                             </div>
                         </div>
                     </td>
